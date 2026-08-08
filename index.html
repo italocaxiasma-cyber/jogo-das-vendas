@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo das Vendas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>🏆 Jogo das Vendas</h1>
+
+<div class="topo">
+
+<button onclick="novoColaborador()">
+
+Adicionar Colaborador
+
+</button>
+
+</div>
+<div class="resumo" style="display:flex !important; background:red !important; padding:30px !important; margin:20px !important; border:5px solid yellow !important;">
+
+    <div class="resumo-item">
+        <span>📊 Vendas da equipe</span>
+        <strong id="totalVendas">0</strong>
+    </div>
+
+    <div class="resumo-item">
+        <span>🎯 Meta da equipe</span>
+        <strong id="totalMeta">0</strong>
+    </div>
+
+    <div class="resumo-item">
+        <span>📈 Percentual geral</span>
+        <strong id="percentualGeral">0%</strong>
+    </div>
+
+</div>
+<div id="ranking"></div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+
+getDatabase,
+
+ref,
+
+push,
+
+set,
+
+onValue,
+
+update,
+
+remove
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig={
+
+apiKey:"AIzaSyBIJMux--chky336LvAL3KuN9gf52Tm4TY",
+
+authDomain:"jogo-das-vendas.firebaseapp.com",
+
+databaseURL:"https://jogo-das-vendas-default-rtdb.firebaseio.com",
+
+projectId:"jogo-das-vendas",
+
+storageBucket:"jogo-das-vendas.firebasestorage.app",
+
+messagingSenderId:"678119617977",
+
+appId:"1:678119617977:web:84fcff889be110954cb268"
+
+};
+
+const app=initializeApp(firebaseConfig);
+
+const db=getDatabase(app);
+console.log("Firebase conectado!");
+
+const colaboradoresRef=ref(db,"colaboradores");
+let dados = {};
+function calcularResumo(dados){
+
+    let totalVendas = 0;
+    let totalMeta = 0;
+
+    Object.values(dados).forEach(c => {
+
+        totalVendas += Number(c.vendas) || 0;
+        totalMeta += Number(c.meta) || 0;
+
+    });
+
+    let percentual = 0;
+
+    if(totalMeta > 0){
+
+        percentual = (totalVendas / totalMeta) * 100;
+
+    }
+
+    document.getElementById("totalVendas").textContent = totalVendas;
+
+    document.getElementById("totalMeta").textContent = totalMeta;
+
+    document.getElementById("percentualGeral").textContent =
+        percentual.toFixed(0) + "%";
+
+}
+onValue(colaboradoresRef,(snapshot)=>{
+
+    console.log("Ref criada!");
+
+    dados=snapshot.val()||{};
+
+    desenhar(dados);
+
+    calcularResumo(dados);
+
+});
+
+function desenhar(dados){
+
+const ranking=document.getElementById("ranking");
+
+ranking.innerHTML="";
+
+const lista=Object.entries(dados);
+
+lista.sort((a,b)=>b[1].vendas-a[1].vendas);
+
+lista.forEach(([id,c], index)=>{
+
+const card=document.createElement("div");
+
+card.className="card";
+let medalha = "";
+
+if(index === 0){
+    medalha = "🥇";
+}
+
+if(index === 1){
+    medalha = "🥈";
+}
+
+if(index === 2){
+    medalha = "🥉";
+}
+
+if(index === 0){
+    card.classList.add("primeiro");
+}
+
+if(index === 1){
+    card.classList.add("segundo");
+}
+
+if(index === 2){
+    card.classList.add("terceiro");
+}
+
+const porcentagem=Math.min((c.vendas/c.meta)*100,100);
+
+card.innerHTML=`
+
+ <div class="cabecalho-card">
+        <h2>${medalha} ${c.nome}</h2>
+        <span class="setor">${c.setor}</span>
+    </div>
+
+    <div class="info">
+        <p><strong>Vendas:</strong> ${c.vendas}</p>
+        <p><strong>Meta:</strong> ${c.meta}</p>
+    </div>
+
+    <progress value="${porcentagem}" max="100"></progress>
+
+    <div class="percentual">
+        ${porcentagem.toFixed(0)}%
+    </div>
+
+    <div class="acoes">
+
+        <input
+            type="number"
+            id="v_${id}"
+            value="${c.vendas}">
+
+        <button onclick="salvar('${id}')">
+            💾 Salvar
+        </button>
+        <button onclick="editar('${id}')">
+    ✏️ Editar
+</button>
+
+        <button class="btn-excluir" onclick="excluir('${id}')">
+            🗑 Excluir
+        </button>
+
+    </div>
+`;
+
+ranking.appendChild(card);
+
+});
+
+}
+
+window.salvar=function(id){
+
+const vendas=parseInt(document.getElementById("v_"+id).value);
+
+update(ref(db,"colaboradores/"+id),{
+
+vendas:vendas
+
+});
+
+}
+
+window.excluir=function(id){
+
+if(confirm("Excluir colaborador?")){
+
+remove(ref(db,"colaboradores/"+id));
+
+}
+
+}
+window.excluir=function(id){
+
+    if(confirm("Excluir colaborador?")){
+
+        remove(ref(db,"colaboradores/"+id));
+
+    }
+
+}
+
+window.editar=function(id){
+    const c = dados[id];
+
+    const nome = prompt("Nome:", c.nome);
+    if(nome === null) return;
+
+    const setor = prompt("Setor:", c.setor);
+    if(setor === null) return;
+
+    const meta = parseInt(prompt("Meta:", c.meta));
+
+    update(ref(db,"colaboradores/"+id),{
+
+        nome: nome,
+        setor: setor,
+        meta: meta
+
+    });
+
+}
+
+    // código da edição virá aqui
+
+
+
+window.novoColaborador=function(){
+
+const nome=prompt("Nome");
+
+if(!nome)return;
+
+const setor=prompt("Setor");
+
+const meta=parseInt(prompt("Meta"));
+
+const novo=push(colaboradoresRef);
+
+set(novo,{
+
+nome,
+
+setor,
+
+meta,
+
+vendas:0
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
