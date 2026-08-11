@@ -43,21 +43,16 @@ button:hover{
     transform:scale(1.03);
 }
 
-#ranking{
-    display:flex !important;
-    flex-direction:column !important;
-    gap:15px;
-    width:100%;
+#ranking {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 18px !important;
+    width: 100% !important;
 }
-#ranking .card{
-    width:100% !important;
-    max-width:none !important;
-}
-
 .card{
     background:#fff;
     border-radius:12px;
-    padding:15px 20px;
+    padding:10px 15px;
     box-shadow:0 4px 12px rgba(0,0,0,.08);
     transition:.3s;
     width:100%;
@@ -72,17 +67,17 @@ button:hover{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:15px;
+    margin-bottom:8px;
 }
 
 .cabecalho-card h2{
     color:#1565c0;
-    font-size:28px;
+    font-size:22px;
 }
 
 .info{
     color:#666;
-    margin-bottom:15px;
+    margin-bottom:8px;
 }
 
 .meta{
@@ -191,4 +186,20 @@ progress::-moz-progress-bar{
     background: white;
     border-radius: 12px;
     text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    #ranking {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .resumo {
+        flex-direction: column;
+    }
 }
