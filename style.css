@@ -1,12 +1,12 @@
+```css
 /* =========================================================
    JOGO DAS VENDAS
    TEMA CARTÃO DE TODOS
-   ========================================================= */
-
+========================================================= */
 
 /* =========================================================
    CONFIGURAÇÃO GERAL
-   ========================================================= */
+========================================================= */
 
 * {
     margin: 0;
@@ -22,45 +22,57 @@ body {
     min-height: 100vh;
 }
 
-
 /* =========================================================
-   TÍTULO
-   ========================================================= */
+   CABEÇALHO PRINCIPAL
+========================================================= */
 
-h1 {
+.cabecalho-principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.logo-cartao {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+.cabecalho-principal h1 {
+    margin: 0;
     text-align: center;
     color: #008f72;
-    margin-bottom: 30px;
-    font-size: 38px;
+    font-size: 34px;
     font-weight: 800;
     letter-spacing: -1px;
 }
 
-
 /* =========================================================
    TOPO
-   ========================================================= */
+========================================================= */
 
 .topo {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 22px;
 }
-
 
 /* =========================================================
    BOTÕES
-   ========================================================= */
+========================================================= */
 
 button {
     background: #00a884;
     color: #ffffff;
     border: none;
-    border-radius: 10px;
-    padding: 12px 20px;
+    border-radius: 9px;
+    padding: 10px 16px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     transition: 0.25s;
 }
@@ -70,16 +82,15 @@ button:hover {
     transform: translateY(-2px);
 }
 
-
 /* =========================================================
    BOTÃO ADICIONAR
-   ========================================================= */
+========================================================= */
 
 .topo button {
     background: #00a884;
-    padding: 14px 24px;
-    border-radius: 12px;
-    font-size: 16px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 15px;
     box-shadow: 0 5px 14px rgba(0, 168, 132, 0.25);
 }
 
@@ -88,137 +99,93 @@ button:hover {
     box-shadow: 0 8px 20px rgba(0, 168, 132, 0.30);
 }
 
-
 /* =========================================================
    RESUMO DA EQUIPE
-   ========================================================= */
+========================================================= */
 
 .resumo {
     display: flex;
     width: 100%;
-    margin: 20px 0 30px;
-    padding: 20px;
-    gap: 20px;
-    box-sizing: border-box;
-
+    margin: 18px 0 24px;
+    padding: 16px;
+    gap: 16px;
     background: linear-gradient(
         135deg,
         #008f72,
         #00a884
     );
-
-    border-radius: 18px;
-
-    box-shadow:
-        0 8px 25px rgba(0, 143, 114, 0.18);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 143, 114, 0.18);
 }
-
 
 /* =========================================================
    CARDS DO RESUMO
-   ========================================================= */
+========================================================= */
 
 .resumo-item {
     flex: 1;
-    padding: 20px 15px;
-
+    padding: 14px 12px;
     background: #ffffff;
-
-    border-radius: 14px;
-
+    border-radius: 12px;
     text-align: center;
-
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.08);
-
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     border-bottom: 4px solid #b7e83f;
-
     transition: 0.25s;
 }
 
 .resumo-item:hover {
     transform: translateY(-3px);
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .resumo-item span {
     display: block;
-
     font-weight: 700;
-
-    margin-bottom: 8px;
-
+    margin-bottom: 5px;
     color: #37474f;
-
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .resumo-item strong {
-    font-size: 30px;
-
+    font-size: 26px;
     color: #008f72;
-
     font-weight: 800;
 }
 
-
 /* =========================================================
    RANKING
-   ========================================================= */
+========================================================= */
 
 #ranking {
     display: grid !important;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr)) !important;
-
-    gap: 18px !important;
-
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
     width: 100% !important;
 }
 
-
 /* =========================================================
    CARD DO COLABORADOR
-   ========================================================= */
+========================================================= */
 
 .card {
     background: #ffffff;
-
-    border-radius: 16px;
-
-    padding: 16px 18px;
-
-    box-shadow:
-        0 5px 16px rgba(0, 0, 0, 0.08);
-
+    border-radius: 13px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 13px rgba(0, 0, 0, 0.07);
     transition: 0.25s;
-
     width: 100%;
-
     border: 1px solid #e0ebe7;
-
     position: relative;
-
     overflow: hidden;
 }
 
-
-/* detalhe verde no topo do card */
-
 .card::before {
     content: "";
-
     position: absolute;
-
     top: 0;
     left: 0;
-
     width: 100%;
-    height: 5px;
-
+    height: 4px;
     background: linear-gradient(
         90deg,
         #008f72,
@@ -227,104 +194,74 @@ button:hover {
     );
 }
 
-
 .card:hover {
-    transform: translateY(-4px);
-
-    box-shadow:
-        0 12px 28px rgba(0, 143, 114, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(0, 143, 114, 0.13);
 }
-
 
 /* =========================================================
    CABEÇALHO DO CARD
-   ========================================================= */
+========================================================= */
 
 .cabecalho-card {
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
-    margin-bottom: 10px;
-
-    padding-top: 4px;
+    gap: 8px;
+    margin-bottom: 7px;
+    padding-top: 3px;
 }
-
 
 .cabecalho-card h2 {
     color: #008f72;
-
-    font-size: 22px;
-
+    font-size: 18px;
     font-weight: 800;
-
-    line-height: 1.2;
+    line-height: 1.15;
 }
-
 
 .setor {
     color: #607d78;
-
-    font-size: 14px;
-
+    font-size: 12px;
     font-weight: 600;
-
     text-align: right;
 }
 
-
 /* =========================================================
    INFORMAÇÕES
-   ========================================================= */
+========================================================= */
 
 .info {
     color: #546e7a;
-
-    margin-bottom: 10px;
-
-    line-height: 1.6;
+    margin-bottom: 6px;
+    line-height: 1.35;
+    font-size: 13px;
 }
-
 
 .info p {
-    margin: 2px 0;
+    margin: 1px 0;
 }
-
 
 .info strong {
     color: #37474f;
 }
 
-
 /* =========================================================
    BARRA DE PROGRESSO
-   ========================================================= */
+========================================================= */
 
 progress {
     width: 100%;
-
-    height: 18px;
-
-    margin: 10px 0;
-
+    height: 13px;
+    margin: 7px 0;
     border: none;
-
     border-radius: 20px;
-
     overflow: hidden;
 }
 
-
-/* Chrome / Edge */
-
 progress::-webkit-progress-bar {
     background: #e2ebe8;
-
     border-radius: 20px;
 }
-
 
 progress::-webkit-progress-value {
     background: linear-gradient(
@@ -333,14 +270,9 @@ progress::-webkit-progress-value {
         #00a884,
         #b7e83f
     );
-
     border-radius: 20px;
-
     transition: width 0.4s ease;
 }
-
-
-/* Firefox */
 
 progress::-moz-progress-bar {
     background: linear-gradient(
@@ -349,139 +281,109 @@ progress::-moz-progress-bar {
         #00a884,
         #b7e83f
     );
-
     border-radius: 20px;
 }
 
-
 /* =========================================================
    PERCENTUAL
-   ========================================================= */
+========================================================= */
 
 .percentual {
     text-align: right;
-
     font-weight: 800;
-
     color: #008f72;
-
-    margin-bottom: 12px;
-
-    font-size: 17px;
+    margin-bottom: 7px;
+    font-size: 14px;
 }
-
 
 /* =========================================================
    ÁREA DOS BOTÕES
-   ========================================================= */
+========================================================= */
 
 .acoes {
     display: flex;
-
     flex-wrap: wrap;
-
-    gap: 8px;
-
-    margin-top: 8px;
+    gap: 6px;
+    margin-top: 6px;
 }
-
 
 /* =========================================================
    CAMPO DE VENDAS
-   ========================================================= */
+========================================================= */
 
 .acoes input {
     flex: 1;
-
-    min-width: 100px;
-
-    padding: 10px;
-
+    min-width: 70px;
+    padding: 8px;
     border: 2px solid #d8e5e1;
-
-    border-radius: 9px;
-
-    font-size: 15px;
-
+    border-radius: 8px;
+    font-size: 13px;
     color: #263238;
-
     outline: none;
-
     transition: 0.2s;
 }
 
-
 .acoes input:focus {
     border-color: #00a884;
-
-    box-shadow:
-        0 0 0 3px rgba(0, 168, 132, 0.12);
+    box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.12);
 }
 
-
 /* =========================================================
-   BOTÃO SALVAR
-   ========================================================= */
+   BOTÕES DOS CARDS
+========================================================= */
+
+.acoes button {
+    padding: 8px 11px;
+    font-size: 12px;
+    border-radius: 8px;
+}
 
 .acoes button {
     background: #00a884;
 }
 
-
 .acoes button:hover {
     background: #007f68;
 }
 
-
 /* =========================================================
    BOTÃO EDITAR
-   ========================================================= */
+========================================================= */
 
 .acoes button:nth-of-type(2) {
     background: #008f72;
 }
 
-
 .acoes button:nth-of-type(2):hover {
     background: #006f5a;
 }
 
-
 /* =========================================================
    BOTÃO EXCLUIR
-   ========================================================= */
+========================================================= */
 
 .acoes .btn-excluir {
     flex-basis: 100%;
-
     width: 100%;
-
     background: #e05252;
-
-    margin-top: 2px;
+    margin-top: 1px;
 }
-
 
 .acoes .btn-excluir:hover {
     background: #c62828;
 }
 
-
 /* =========================================================
    PRIMEIRO LUGAR
-   ========================================================= */
+========================================================= */
 
 .card.primeiro {
-    border: 3px solid #ddb421;
-
-    box-shadow:
-        0 8px 22px rgba(183, 232, 63, 0.20);
+    border: 2px solid #ddb421;
+    box-shadow: 0 7px 18px rgba(183, 232, 63, 0.20);
 }
 
-
 .card.primeiro::before {
-    height: 7px;
-
+    height: 5px;
     background: linear-gradient(
         90deg,
         #b7e83f,
@@ -489,37 +391,30 @@ progress::-moz-progress-bar {
     );
 }
 
-
 /* =========================================================
    SEGUNDO LUGAR
-   ========================================================= */
+========================================================= */
 
 .card.segundo {
-    border: 3px solid #b8c9c4;
+    border: 2px solid #b8c9c4;
 }
-
 
 /* =========================================================
    TERCEIRO LUGAR
-   ========================================================= */
+========================================================= */
 
 .card.terceiro {
-    border: 3px solid #cd9b62;
+    border: 2px solid #cd9b62;
 }
 
-
 /* =========================================================
-   RESPONSIVIDADE
-   ========================================================= */
-
-
-/* Tablets */
+   TABLETS
+========================================================= */
 
 @media (max-width: 900px) {
 
     #ranking {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
     .resumo {
@@ -527,13 +422,13 @@ progress::-moz-progress-bar {
     }
 
     .resumo-item {
-        padding: 16px 10px;
+        padding: 13px 10px;
     }
-
 }
 
-
-/* Celulares */
+/* =========================================================
+   CELULARES
+========================================================= */
 
 @media (max-width: 600px) {
 
@@ -541,85 +436,80 @@ progress::-moz-progress-bar {
         padding: 15px;
     }
 
-
-    h1 {
-        font-size: 28px;
-
-        margin-bottom: 20px;
+    .cabecalho-principal {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
     }
 
+    .logo-cartao {
+        width: 70px;
+        height: 70px;
+    }
+
+    .cabecalho-principal h1 {
+        font-size: 25px;
+        margin-bottom: 0;
+    }
 
     .topo {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }
-
 
     .topo button {
         width: 100%;
-
-        padding: 14px;
-
-        font-size: 15px;
+        padding: 13px;
+        font-size: 14px;
     }
-
 
     #ranking {
         grid-template-columns: 1fr !important;
-
-        gap: 12px !important;
+        gap: 11px !important;
     }
-
 
     .card {
-        padding: 15px;
+        padding: 12px;
     }
-
 
     .cabecalho-card h2 {
-        font-size: 20px;
+        font-size: 17px;
     }
 
+    .setor {
+        font-size: 11px;
+    }
 
     .resumo {
         flex-direction: column;
-
-        padding: 12px;
-
-        gap: 12px;
-
-        border-radius: 14px;
+        padding: 11px;
+        gap: 10px;
+        border-radius: 13px;
     }
-
 
     .resumo-item {
         width: 100%;
+        padding: 12px;
     }
-
 
     .resumo-item strong {
-        font-size: 26px;
+        font-size: 24px;
     }
-
 
     .acoes {
         flex-direction: row;
     }
 
-
     .acoes input {
         width: 100%;
-
         flex-basis: 100%;
     }
-
 
     .acoes button {
         flex: 1;
     }
 
-
     .acoes .btn-excluir {
         flex-basis: 100%;
     }
-
 }
+```
